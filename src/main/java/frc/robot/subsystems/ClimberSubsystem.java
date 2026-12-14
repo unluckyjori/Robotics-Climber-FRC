@@ -42,7 +42,7 @@ public class ClimberSubsystem extends SubsystemBase {
     telescopeEncoder = telescopeMotor.getEncoder();
     this.telescopeGearRatio = telescopeGearRatio;
   }
-
+// Fix thing here
   public double rotationGetAngle() {
     return rotationEncoder.getPosition() * 360.0 / rotationGearRatio;
   }

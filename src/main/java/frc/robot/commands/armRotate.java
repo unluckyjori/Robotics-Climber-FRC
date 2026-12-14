@@ -54,6 +54,7 @@ public class armRotate extends Command {
         activateRotation(90);
         if (arm.rotationGetAngle() == 90) {
           finishedRotation = true;
+          arm.rotationSetPower(0);
         }
       } else if (!finishedExtention) {
         // Extends telescope into the extended position
