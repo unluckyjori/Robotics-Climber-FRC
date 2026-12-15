@@ -13,6 +13,16 @@ package frc.robot;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
+  public static class ClimberConstants {
+    public static final int kRotationCanId = 1;
+    public static final int kTelescopeCanId = 2;
+
+    public static final double kRotationGearRatio = 20.0;
+    public static final double kTelescopeGearRatio = 20.0;
+
+    public static final double kAngleToleranceDegrees = 2.0;
+  }
+
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }

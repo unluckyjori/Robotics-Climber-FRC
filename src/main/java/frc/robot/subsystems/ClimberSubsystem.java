@@ -4,54 +4,51 @@
 
 package frc.robot.subsystems;
 
-import com.revrobotics.spark.SparkBase.PersistMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.RelativeEncoder;
-
-import com.revrobotics.spark.config.SparkMaxConfig;
-
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.wpilibj2.command.Command;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class ClimberSubsystem extends SubsystemBase {
-  /** Creates a new ExampleSubsystem. */
 
   // Rotation
-  private final SparkMax rotationMotor;
-  private final RelativeEncoder rotationEncoder;
+  private final TalonFX rotationMotor;
   private final double rotationGearRatio;
 
   // Telescope left and right
-  private final SparkMax telescopeMotor;
-  private final RelativeEncoder telescopeEncoder;
+  private final TalonFX telescopeMotor;
   private final double telescopeGearRatio;
 
 
   public ClimberSubsystem(int rotationCanId, double rotationGearRatio, int telescopeCanId, double telescopeGearRatio) {
 
     // Rotation
-    rotationMotor = new SparkMax(rotationCanId, MotorType.kBrushless);
-    rotationEncoder = rotationMotor.getEncoder();
+    rotationMotor = new TalonFX(rotationCanId);
+    rotationMotor.setNeutralMode(NeutralModeValue.Brake);
     this.rotationGearRatio = rotationGearRatio;
 
     // Telescope
-    telescopeMotor = new SparkMax(telescopeCanId, MotorType.kBrushless);
-    telescopeEncoder = telescopeMotor.getEncoder();
+    telescopeMotor = new TalonFX(telescopeCanId);
+    telescopeMotor.setNeutralMode(NeutralModeValue.Brake);
     this.telescopeGearRatio = telescopeGearRatio;
   }
-// Fix thing here
+
+  // Gets the angle for the rotation motor
   public double rotationGetAngle() {
-    return rotationEncoder.getPosition() * 360.0 / rotationGearRatio;
+    return rotationMotor.getPosition().getValueAsDouble() * 360.0 / rotationGearRatio;
+  }
+  
+  // Gets the angle for the telescope motor
+  public double pulleyGetAngle() {
+    return telescopeMotor.getPosition().getValueAsDouble() * 360.0 / telescopeGearRatio;
   }
 
+  // Sets the power for the rotation motor
   public void rotationSetPower(double power) {
     rotationMotor.set(power);
   }
-
-    public void pulleySetPower(double power) {
+  
+  // Sets the power for the telescope motor
+  public void pulleySetPower(double power) {
     telescopeMotor.set(power);
   }
 
@@ -65,3 +62,4 @@ public class ClimberSubsystem extends SubsystemBase {
     // This method will be called once per scheduler run during simulation
   }
 }
+// jewdan pascal

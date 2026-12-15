@@ -26,9 +26,9 @@ public class armClimb extends Command {
     addRequirements(arm);
     this.type = type;
   }
-
+  
   public void activatePulley(double angle) {
-    double error = angle - arm.rotationGetAngle();
+    double error = angle - arm.pulleyGetAngle();
     double power = MathUtil.clamp(error * 0.01, -0.2, 0.2);
     arm.pulleySetPower(power);
   }
@@ -47,16 +47,16 @@ public class armClimb extends Command {
     if (type.equals("pull")) {
       if (!finishedExtention) {
         activatePulley(0);
-        if (arm.rotationGetAngle() == 0) {
+        if (arm.pulleyGetAngle() == 0) {
           finishedExtention = true;
         }
       }
-      // Extends the arm to push down
     } 
+    // Extends the arm to push down
     else {
       if (!finishedExtention) {
         activatePulley(placeHolder);
-        if (arm.rotationGetAngle() == placeHolder) {
+        if (arm.pulleyGetAngle() == placeHolder) {
           finishedExtention = true;
         }
       }

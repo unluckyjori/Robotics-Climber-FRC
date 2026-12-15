@@ -7,6 +7,7 @@ package frc.robot.commands;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.ClimberSubsystem;
+import frc.robot.Constants.ClimberConstants;
 
 /** An example command that uses an example subsystem. */
 public class armRotate extends Command {
@@ -27,14 +28,16 @@ public class armRotate extends Command {
     this.type = type;
   }
 
+  // Activates rotation motor to move it torwards a angle
   public void activateRotation(double angle) {
     double error = angle - arm.rotationGetAngle();
     double power = MathUtil.clamp(error * 0.01, -0.2, 0.2);
     arm.rotationSetPower(power);
   }
 
+  // Activates the pulley motor to move it torwards a angle
   public void activatePulley(double angle) {
-    double error = angle - arm.rotationGetAngle();
+    double error = angle - arm.pulleyGetAngle();
     double power = MathUtil.clamp(error * 0.01, -0.2, 0.2);
     arm.pulleySetPower(power);
   }
@@ -52,28 +55,31 @@ public class armRotate extends Command {
     if (type.equals("up")) {
       if (!finishedRotation) {
         activateRotation(90);
-        if (arm.rotationGetAngle() == 90) {
+        if (Math.abs(arm.rotationGetAngle() - 90) <= ClimberConstants.kAngleToleranceDegrees) {
           finishedRotation = true;
           arm.rotationSetPower(0);
         }
       } else if (!finishedExtention) {
         // Extends telescope into the extended position
         activatePulley(placeHolder);
-        if (arm.rotationGetAngle() == placeHolder) {
+        if (Math.abs(arm.pulleyGetAngle() - placeHolder) <= ClimberConstants.kAngleToleranceDegrees) {
           finishedExtention = true;
+          arm.pulleySetPower(0);
         }
       }
     } else {
       if (!finishedExtention) {
         // Contracts the telescope into the contracted position
         activatePulley(0);
-        if (arm.rotationGetAngle() == 0) {
+        if (Math.abs(arm.pulleyGetAngle()) <= ClimberConstants.kAngleToleranceDegrees) {
           finishedExtention = true;
+          arm.pulleySetPower(0);
         }
       } else if (!finishedRotation) {
         activateRotation(0);
-        if (arm.rotationGetAngle() == 0) {
+        if (Math.abs(arm.rotationGetAngle()) <= ClimberConstants.kAngleToleranceDegrees) {
           finishedRotation = true;
+          arm.rotationSetPower(0);
         }
       }
     }
