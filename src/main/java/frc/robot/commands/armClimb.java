@@ -45,6 +45,10 @@ public class ArmClimb extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
+    if (arm.getPosition() == 0) {
+      finishedExtention = true;
+    }
+    else {
     // Retracts the arms to pull up
     if (type.equals("pull")) {
       if (!finishedExtention) {
@@ -64,6 +68,7 @@ public class ArmClimb extends Command {
       }
     }
   }
+}
 
   // Called once the command ends or is interrupted.
   @Override

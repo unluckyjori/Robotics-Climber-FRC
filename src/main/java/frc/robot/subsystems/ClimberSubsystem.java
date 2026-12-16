@@ -53,6 +53,10 @@ public class ClimberSubsystem extends SubsystemBase {
     telescopeMotor.set(power);
   }
 
+  public int getPosition() {
+    return position;
+  }
+
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
