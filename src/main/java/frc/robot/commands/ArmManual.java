@@ -6,10 +6,11 @@ package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.ClimberSubsystem;
+import frc.robot.Constants.ClimberConstants;
 
 /** Rotates the arm manually while the command is scheduled. */
 public class ArmManual extends Command {
-  private static final double kManualPower = 0.03;
+  private static final double kManualPower = ClimberConstants.kMaxMotorPower;
   private final ClimberSubsystem arm;
   private final double power;
 
