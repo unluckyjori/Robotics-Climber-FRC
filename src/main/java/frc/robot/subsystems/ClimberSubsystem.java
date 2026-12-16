@@ -17,6 +17,7 @@ public class ClimberSubsystem extends SubsystemBase {
   // Telescope left and right
   private final TalonFX telescopeMotor;
   private final double telescopeGearRatio;
+  public int position;
 
 
   public ClimberSubsystem(int rotationCanId, double rotationGearRatio, int telescopeCanId, double telescopeGearRatio) {
@@ -55,6 +56,13 @@ public class ClimberSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
+    if (rotationMotor.getPosition().getValueAsDouble() <= 180.0) {
+      position = 0;
+    }
+    else {
+      position = 1;
+    }
+
   }
 
   @Override
@@ -62,4 +70,3 @@ public class ClimberSubsystem extends SubsystemBase {
     // This method will be called once per scheduler run during simulation
   }
 }
-// jewdan pascal

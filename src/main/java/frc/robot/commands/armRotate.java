@@ -10,7 +10,7 @@ import frc.robot.subsystems.ClimberSubsystem;
 import frc.robot.Constants.ClimberConstants;
 
 /** An example command that uses an example subsystem. */
-public class armRotate extends Command {
+public class ArmRotate extends Command {
   private final ClimberSubsystem arm;
   boolean finishedRotation = false;
   double placeHolder = 360;
@@ -22,7 +22,7 @@ public class armRotate extends Command {
    *
    * @param subsystem The subsystem used by this command.
    */
-  public armRotate(ClimberSubsystem armCurrent, String type) {
+  public ArmRotate(ClimberSubsystem armCurrent, String type) {
     arm = armCurrent;
     addRequirements(arm);
     this.type = type;
@@ -31,14 +31,16 @@ public class armRotate extends Command {
   // Activates rotation motor to move it torwards a angle
   public void activateRotation(double angle) {
     double error = angle - arm.rotationGetAngle();
-    double power = MathUtil.clamp(error * 0.01, -0.2, 0.2);
+    double power = MathUtil.clamp(
+        error * 0.01, -ClimberConstants.kMaxMotorPower, ClimberConstants.kMaxMotorPower);
     arm.rotationSetPower(power);
   }
 
   // Activates the pulley motor to move it torwards a angle
   public void activatePulley(double angle) {
     double error = angle - arm.pulleyGetAngle();
-    double power = MathUtil.clamp(error * 0.01, -0.2, 0.2);
+    double power = MathUtil.clamp(
+        error * 0.01, -ClimberConstants.kMaxMotorPower, ClimberConstants.kMaxMotorPower);
     arm.pulleySetPower(power);
   }
 

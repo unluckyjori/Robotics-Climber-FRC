@@ -9,8 +9,9 @@ import frc.robot.Constants.ClimberConstants;
 import frc.robot.subsystems.ClimberSubsystem;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import frc.robot.commands.armRotate;
-import frc.robot.commands.armClimb;
+import frc.robot.commands.ArmRotate;
+import frc.robot.commands.ArmClimb;
+import frc.robot.commands.ArmManual;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -50,9 +51,11 @@ public class RobotContainer {
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    m_driverController.x().onTrue(new armRotate(arm, "up"));
-    m_driverController.y().onTrue(new armRotate(arm, "fold"));
-    m_driverController.a().onTrue(new armClimb(arm, "pull"));
-    m_driverController.b().onTrue(new armClimb(arm, "retract"));
+    m_driverController.x().onTrue(new ArmRotate(arm, "up"));
+    m_driverController.y().onTrue(new ArmRotate(arm, "fold"));
+    m_driverController.a().onTrue(new ArmClimb(arm, "pull"));
+    m_driverController.b().onTrue(new ArmClimb(arm, "retract"));
+    m_driverController.povUp().whileTrue(new ArmManual(arm, "up"));
+    m_driverController.povDown().whileTrue(new ArmManual(arm, "down"));
   }
 }

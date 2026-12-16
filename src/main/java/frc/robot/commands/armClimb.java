@@ -6,10 +6,11 @@ package frc.robot.commands;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants.ClimberConstants;
 import frc.robot.subsystems.ClimberSubsystem;
 
 /** An example command that uses an example subsystem. */
-public class armClimb extends Command {
+public class ArmClimb extends Command {
   private final ClimberSubsystem arm;
   boolean finishedRotation = false;
   double placeHolder = 360;
@@ -21,7 +22,7 @@ public class armClimb extends Command {
    * 
    * @param subsystem The subsystem used by this command.
    */
-  public armClimb(ClimberSubsystem armCurrent, String type) {
+  public ArmClimb(ClimberSubsystem armCurrent, String type) {
     arm = armCurrent;
     addRequirements(arm);
     this.type = type;
@@ -29,7 +30,8 @@ public class armClimb extends Command {
   
   public void activatePulley(double angle) {
     double error = angle - arm.pulleyGetAngle();
-    double power = MathUtil.clamp(error * 0.01, -0.2, 0.2);
+    double power = MathUtil.clamp(
+        error * 0.01, -ClimberConstants.kMaxMotorPower, ClimberConstants.kMaxMotorPower);
     arm.pulleySetPower(power);
   }
 
