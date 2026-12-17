@@ -56,8 +56,9 @@ public class ArmRotate extends Command {
   public void execute() {
     if (type.equals("up")) {
       if (!finishedRotation) {
-        activateRotation(90);
-        if (Math.abs(arm.rotationGetAngle() - 90) <= ClimberConstants.kAngleToleranceDegrees) {
+        activateRotation(ClimberConstants.kUprightAngleDegrees);
+        if (Math.abs(arm.rotationGetAngle() - ClimberConstants.kUprightAngleDegrees)
+            <= ClimberConstants.kAngleToleranceDegrees) {
           finishedRotation = true;
           arm.rotationSetPower(0);
         }

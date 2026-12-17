@@ -12,7 +12,6 @@ import frc.robot.subsystems.ClimberSubsystem;
 /** An example command that uses an example subsystem. */
 public class ArmClimb extends Command {
   private final ClimberSubsystem arm;
-  boolean finishedRotation = false;
   double placeHolder = 360;
   boolean finishedExtention = false;
   String type = null;
@@ -39,7 +38,6 @@ public class ArmClimb extends Command {
   @Override
   public void initialize() {
     finishedExtention = false;
-    finishedRotation = false;
   }
 
   // Called every time the scheduler runs while the command is scheduled.
@@ -47,28 +45,20 @@ public class ArmClimb extends Command {
   public void execute() {
     if (arm.getPosition() == 0) {
       finishedExtention = true;
+      arm.pulleySetPower(0);
+      return;
     }
-    else {
-    // Retracts the arms to pull up
-    if (type.equals("pull")) {
-      if (!finishedExtention) {
-        activatePulley(0);
-        if (arm.pulleyGetAngle() == 0) {
-          finishedExtention = true;
-        }
-      }
-    } 
-    // Extends the arm to push down
-    else {
-      if (!finishedExtention) {
-        activatePulley(placeHolder);
-        if (arm.pulleyGetAngle() == placeHolder) {
-          finishedExtention = true;
-        }
-      }
+
+    // Retract to pull up; extend to push down.
+    double targetAngle = type.equals("pull") ? 0 : placeHolder;
+    if (Math.abs(arm.pulleyGetAngle() - targetAngle)
+        <= ClimberConstants.kAngleToleranceDegrees) {
+      finishedExtention = true;
+      arm.pulleySetPower(0);
+    } else {
+      activatePulley(targetAngle);
     }
   }
-}
 
   // Called once the command ends or is interrupted.
   @Override
@@ -79,11 +69,6 @@ public class ArmClimb extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    if (finishedExtention) {
-      return true;
-    }
-    else {
-      return false;
-    }
+    return finishedExtention;
   }
 }

@@ -21,6 +21,7 @@ public final class Constants {
     public static final double kTelescopeGearRatio = 12.0;
 
     public static final double kAngleToleranceDegrees = 2.0;
+    public static final double kUprightAngleDegrees = 90.0;
 
     // Maximum motor power magnitude (0.0 to 1.0). Increase for faster movement.
     public static final double kMaxMotorPower = 0.067;

@@ -7,6 +7,7 @@ package frc.robot.subsystems;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants.ClimberConstants;
 
 public class ClimberSubsystem extends SubsystemBase {
 
@@ -60,11 +61,11 @@ public class ClimberSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
-    if (rotationMotor.getPosition().getValueAsDouble() <= 180.0) {
-      position = 0;
-    }
-    else {
+    if (Math.abs(rotationGetAngle() - ClimberConstants.kUprightAngleDegrees)
+        <= ClimberConstants.kAngleToleranceDegrees) {
       position = 1;
+    } else {
+      position = 0;
     }
 
   }
